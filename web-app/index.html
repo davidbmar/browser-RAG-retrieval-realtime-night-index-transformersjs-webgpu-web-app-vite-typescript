@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browser RAG — Local Retrieval Demo</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Browser-Native RAG Retrieval</h1>
+      <p class="subtitle">Local embeddings (Transformers.js + WebGPU) &bull; Local ANN search &bull; Zero network calls</p>
+      <div id="status" class="status loading">Initializing...</div>
+    </header>
+
+    <main>
+      <section class="panel query-panel">
+        <h2>Query</h2>
+        <div class="input-row">
+          <input
+            id="query-input"
+            type="text"
+            placeholder="Ask a question about the transcript..."
+            autocomplete="off"
+            disabled
+          />
+          <button id="search-btn" disabled>Search</button>
+        </div>
+        <div class="controls">
+          <label>
+            Top K:
+            <input id="topk-input" type="number" value="8" min="1" max="50" />
+          </label>
+          <span id="latency-display" class="latency"></span>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+
+      <section class="panel transcript-panel">
+        <h2>Simulated Real-Time Transcript</h2>
+        <div id="transcript" class="transcript"></div>
+        <div class="transcript-controls">
+          <button id="play-btn">&#9654; Play Transcript</button>
+          <button id="stop-btn" disabled>&#9632; Stop</button>
+          <label>
+            Speed:
+            <select id="speed-select">
+              <option value="500">Fast</option>
+              <option value="1500" selected>Normal</option>
+              <option value="3000">Slow</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

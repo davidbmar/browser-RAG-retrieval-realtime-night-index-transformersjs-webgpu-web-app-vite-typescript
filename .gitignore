@@ -1,0 +1,7 @@
+node_modules/
+dist/
+artifacts/
+web-app/public/artifacts/
+*.tsbuildinfo
+.DS_Store
+.playwright-mcp/

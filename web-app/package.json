@@ -1,0 +1,20 @@
+{
+  "name": "rag-web-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "copy-artifacts": "cp -r ../artifacts/* public/artifacts/ 2>/dev/null || echo 'Run indexer first to generate artifacts'"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.4.0"
+  }
+}
